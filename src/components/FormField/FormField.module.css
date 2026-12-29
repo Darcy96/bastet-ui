@@ -193,7 +193,7 @@
 
 .selectItem[data-highlighted] {
   background-color: var(--bst-primary);
-  color: #FFFFFF;
+  color: var(--bst-on-primary, #fff);
 }
 
 .selectItem[data-disabled] {

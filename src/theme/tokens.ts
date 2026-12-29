@@ -11,6 +11,8 @@
  * - Popayán Ciudad Blanca (Colonial Style)
  */
 
+import { luminance, readableOn } from '../utils/colors';
+
 export interface BstThemeTokens {
   colorPrimary: string;
   colorPrimaryHover: string;
@@ -64,7 +66,8 @@ export type BstSeedTokens = Partial<BstThemeTokens> & {
  * Resolves full tokens from seed tokens with intelligent defaults
  */
 export function resolveTokens(seed: BstSeedTokens): BstThemeTokens {
-  const isDark = seed.mode === 'dark' || seed.colorBgBase === '#0A0A0A' || seed.colorBgBase === '#141414';
+  // An explicit mode wins; otherwise the background decides.
+  const isDark = seed.mode ? seed.mode === 'dark' : luminance(seed.colorBgBase) < 0.18;
 
   const colorBorder = seed.colorBorder || (isDark ? '#424242' : '#D9D9D9');
   const colorTextSecondary = seed.colorTextSecondary || (isDark ? 'rgba(255, 255, 255, 0.65)' : 'rgba(0, 0, 0, 0.65)');
@@ -98,7 +101,7 @@ export function resolveTokens(seed: BstSeedTokens): BstThemeTokens {
     colorText: seed.colorText || seed.colorTextBase,
     colorTextSecondary,
     colorTextTertiary: seed.colorTextTertiary || (isDark ? 'rgba(255, 255, 255, 0.45)' : 'rgba(0, 0, 0, 0.45)'),
-    colorTextLightSolid: seed.colorTextLightSolid || '#FFFFFF',
+    colorTextLightSolid: seed.colorTextLightSolid || readableOn(seed.colorPrimary),
 
     colorBorder,
     colorBorderSecondary: seed.colorBorderSecondary || (isDark ? '#303030' : '#E8E8E8'),
@@ -126,6 +129,7 @@ export const lightTheme: BstThemeTokens = resolveTokens({
   colorText: 'rgba(0, 0, 0, 0.88)',
   colorTextSecondary: 'rgba(0, 0, 0, 0.65)',
   colorBorder: '#D9D9D9',
+  colorTextLightSolid: '#FFFFFF',
   borderRadius: 8,
   fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 });
@@ -146,6 +150,7 @@ export const darkTheme: BstThemeTokens = resolveTokens({
   colorText: 'rgba(255, 255, 255, 0.85)',
   colorTextSecondary: 'rgba(255, 255, 255, 0.65)',
   colorBorder: '#424242',
+  colorTextLightSolid: '#FFFFFF',
   borderRadius: 8,
   fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 });
@@ -166,6 +171,7 @@ export const orientalTheme: BstThemeTokens = resolveTokens({
   colorText: '#1A0F05',
   colorTextSecondary: '#6B5B4D',
   colorBorder: '#D4B896',
+  colorTextLightSolid: '#FFFFFF',
   borderRadius: 4,
   fontFamily: "'Noto Serif', Georgia, serif",
 });
@@ -186,6 +192,7 @@ export const blackMetalTheme: BstThemeTokens = resolveTokens({
   colorText: '#F0EAD6',
   colorTextSecondary: '#A39D8D',
   colorBorder: '#F0EAD6',        // Bone white border
+  colorTextLightSolid: '#0A0A0A',
   borderRadius: 0,              // Sharp 0px corners
   fontFamily: "'UnifrakturMaguntia', 'Cinzel Decorative', serif",
 });
@@ -206,6 +213,7 @@ export const pinkTheme: BstThemeTokens = resolveTokens({
   colorText: '#1A0510',
   colorTextSecondary: '#805068',
   colorBorder: '#FFC1D0',
+  colorTextLightSolid: '#FFFFFF',
   borderRadius: 16,
   fontFamily: "'Fredoka', 'Quicksand', sans-serif",
 });

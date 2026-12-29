@@ -3,7 +3,6 @@ import { Button } from '../Button';
 import { Dropdown } from '../Dropdown';
 import { useBstTheme } from '../../theme';
 import { themeNames, type ThemeName } from '../../theme/tokens';
-import { CONTRAST_DARK } from '../../utils/colors';
 import styles from './ThemeSwitcher.module.css';
 
 // ─── Types ────────────────────────────────────────────────────
@@ -146,15 +145,9 @@ export const ThemeSwitcher = React.forwardRef<HTMLDivElement, ThemeSwitcherProps
             borderRadius: token.borderRadius,
             fontFamily: token.fontFamily,
             backgroundColor: isActive ? token.colorPrimary : token.colorBgContainer,
-            color: isActive ? '#FFFFFF' : token.colorText,
+            color: isActive ? token.colorTextLightSolid : token.colorText,
             borderColor: isActive ? token.colorPrimary : token.colorBorder,
           };
-
-          // Override active color for black-metal (dark text on bone primary)
-          if (isActive && activeTheme === 'black-metal') {
-            btnStyle.color = CONTRAST_DARK;
-          }
-
           return (
             <button
               key={name}

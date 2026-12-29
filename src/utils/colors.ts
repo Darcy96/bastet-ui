@@ -19,6 +19,32 @@ export const DANGER_HOVER = '#C00000';
 export const DANGER_ACTIVE = '#800000';
 
 /**
+ * luminance
+ *
+ * WCAG 2 relative luminance of a 6-digit hex color.
+ */
+export function luminance(hex: string): number {
+  const [r, g, b] = hexToRgb(hex)
+    .split(',')
+    .map((n) => Number(n) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG 2 contrast ratio between two hex colors, from 1 to 21. */
+export function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** White or near-black, whichever reads better on the given color. */
+export function readableOn(background: string): string {
+  return contrastRatio(background, CONTRAST_LIGHT) >= contrastRatio(background, CONTRAST_DARK)
+    ? CONTRAST_LIGHT
+    : CONTRAST_DARK;
+}
+
+/**
  * hexToRgb
  *
  * Converts a hex color string (e.g. '#1677FF' or '#fff') to an

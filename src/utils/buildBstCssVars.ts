@@ -16,6 +16,7 @@ export function buildBstCssVars(token: BstThemeTokens): Record<string, string> {
     '--bst-primary': token.colorPrimary,
     '--bst-primary-hover': token.colorPrimaryHover,
     '--bst-primary-active': token.colorPrimaryActive,
+    '--bst-on-primary': token.colorTextLightSolid,
     '--bst-primary-rgb': hexToRgb(token.colorPrimary),
     '--bst-bg-base': token.colorBgBase,
     '--bst-bg-container': token.colorBgContainer,

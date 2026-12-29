@@ -104,7 +104,7 @@
 
 .closeBtn:hover {
   background-color: var(--bst-primary);
-  color: #fff;
+  color: var(--bst-on-primary, #fff);
 }
 
 /* Scrollbar styling for modal content */

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useBstTheme } from '../../theme';
-import { CONTRAST_LIGHT, CONTRAST_DARK } from '../../utils/colors';
+import { CONTRAST_LIGHT, CONTRAST_DARK, readableOn } from '../../utils/colors';
 import styles from './Badge.module.css';
 
 export type BadgeVariant = 'solid' | 'outline' | 'ghost';
@@ -15,7 +15,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
   ({ variant = 'solid', color = 'primary', size = 'md', className, children, style, ...rest }, ref) => {
-    const { token, themeName } = useBstTheme();
+    const { token } = useBstTheme();
 
     // Map color prop to Ant Design tokens
     let baseColor = token.colorPrimary;
@@ -41,7 +41,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       case 'info':
         baseColor = token.colorInfo;
         baseBg = token.colorInfoBg;
-        textColor = CONTRAST_LIGHT;
+        textColor = readableOn(baseColor);
         break;
       case 'default':
         baseColor = token.colorTextSecondary;
@@ -51,13 +51,13 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       case 'primary':
         baseColor = token.colorPrimary;
         baseBg = token.colorPrimaryBg;
-        textColor = themeName === 'black-metal' ? CONTRAST_DARK : CONTRAST_LIGHT;
+        textColor = token.colorTextLightSolid;
         break;
       default:
         // If it's a custom color string (e.g. '#9333ea', 'purple')
         baseColor = color;
         baseBg = color;
-        textColor = CONTRAST_LIGHT;
+        textColor = color.startsWith('#') ? readableOn(color) : CONTRAST_LIGHT;
         break;
     }
 

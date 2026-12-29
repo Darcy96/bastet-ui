@@ -54,7 +54,7 @@
 .item:hover,
 .item[data-highlighted] {
   background-color: var(--bst-primary);
-  color: #FFFFFF;
+  color: var(--bst-on-primary, #fff);
 }
 
 .itemIcon {

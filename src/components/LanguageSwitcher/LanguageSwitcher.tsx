@@ -2,7 +2,6 @@ import React from 'react';
 import { Button } from '../Button';
 import { Dropdown } from '../Dropdown';
 import { useBstTheme } from '../../theme';
-import { CONTRAST_DARK } from '../../utils/colors';
 import styles from './LanguageSwitcher.module.css';
 
 // ─── Types ────────────────────────────────────────────────────
@@ -128,15 +127,9 @@ export const LanguageSwitcher = React.forwardRef<HTMLDivElement, LanguageSwitche
             borderRadius: token.borderRadius,
             fontFamily: token.fontFamily,
             backgroundColor: isActive ? token.colorPrimary : token.colorBgContainer,
-            color: isActive ? '#FFFFFF' : token.colorText,
+            color: isActive ? token.colorTextLightSolid : token.colorText,
             borderColor: isActive ? token.colorPrimary : token.colorBorder,
           };
-
-          // Override active color for black-metal
-          if (isActive && themeName === 'black-metal') {
-            btnStyle.color = CONTRAST_DARK;
-          }
-
           return (
             <button
               key={locale.value}

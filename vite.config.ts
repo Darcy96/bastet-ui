@@ -31,6 +31,8 @@ export default defineConfig({
         /^antd\//,
       ],
       output: {
+        // Lets server-rendered apps (Next.js App Router) import the library directly
+        banner: "'use client';",
         globals: {
           react: 'React',
           'react-dom': 'ReactDOM',

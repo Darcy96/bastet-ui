@@ -217,11 +217,11 @@ function getVariantStyles(
     case 'primary':
       return {
         backgroundColor: t.colorPrimary,
-        color: CONTRAST_LIGHT,
+        color: t.colorTextLightSolid,
         borderColor: t.colorPrimary,
         ['--bst-btn-hover-bg' as string]: t.colorPrimaryHover,
         ['--bst-btn-hover-border' as string]: t.colorPrimaryHover,
-        ['--bst-btn-hover-color' as string]: CONTRAST_LIGHT,
+        ['--bst-btn-hover-color' as string]: t.colorTextLightSolid,
         ['--bst-btn-active-bg' as string]: t.colorPrimaryActive,
       };
 
