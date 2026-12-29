@@ -263,6 +263,7 @@ export function Example() {
 - `Dropdown`: compose with `Dropdown.Trigger`, `Dropdown.Content` (`align`, `sideOffset`) and `Dropdown.Item` (`icon`, `disabled`, `onSelect`, `onClick`). No `items` prop.
 - `Tooltip`: `content` (string), `side`, `delayDuration`. No `placement`.
 - Do not override the positioning of these portaled elements.
+- `Modal`, `Dropdown`, `Tooltip` and `Select` mount on `body` but keep the theme's colors and fonts; nothing to configure. Portals you build yourself do not get the `--bst-*` variables.
 
 ### Toasts
 
