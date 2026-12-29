@@ -78,6 +78,15 @@ describe('ColorInput', () => {
     expect(hex.value).toBe('#000000');
   });
 
+  it('simple variant shows only the label and the picker', () => {
+    const onChange = vi.fn();
+    render(<ColorInput label="Accent" variant="simple" swatches={['#ff0000']} onChange={onChange} />);
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Accent'), { target: { value: '#123456' } });
+    expect(onChange).toHaveBeenCalled();
+  });
+
   it('picks a suggested color', () => {
     const { onChange, hex } = setup();
     fireEvent.click(screen.getByRole('button', { name: '#ff0000' }));

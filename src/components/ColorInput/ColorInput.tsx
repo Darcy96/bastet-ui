@@ -8,7 +8,9 @@ export interface ColorInputProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   value?: string;
   /** Initial 6-digit hex color when uncontrolled */
   defaultValue?: string;
-  /** Suggested 6-digit hex colors, offered as one-click dots */
+  /** `detailed` shows the hex code and suggestions; `simple` is just the label and a color dot */
+  variant?: 'detailed' | 'simple';
+  /** Suggested 6-digit hex colors, offered as one-click dots. Only in `detailed` */
   swatches?: string[];
 }
 
@@ -19,9 +21,9 @@ function parseHex(text: string): string | null {
   return /^[0-9a-f]{6}$/i.test(digits) ? `#${digits.toLowerCase()}` : null;
 }
 
-/** A color field: the native picker behind a swatch, an editable hex code and optional presets. */
+/** A color field: the native picker behind a swatch, with an editable hex code and presets when detailed. */
 export const ColorInput = React.forwardRef<HTMLInputElement, ColorInputProps>(
-  ({ label, id, className, value, defaultValue = '#000000', swatches, onChange, disabled, ...rest }, ref) => {
+  ({ label, id, className, value, defaultValue = '#000000', variant = 'detailed', swatches, onChange, disabled, ...rest }, ref) => {
     const generatedId = useId();
     const fieldId = id || generatedId;
     const picker = useRef<HTMLInputElement>(null);
@@ -40,27 +42,42 @@ export const ColorInput = React.forwardRef<HTMLInputElement, ColorInputProps>(
       input.dispatchEvent(new Event('input', { bubbles: true }));
     };
 
+    const simple = variant === 'simple';
+
+    const swatch = (
+      <span className={[styles.swatch, disabled && simple && styles.disabled].filter(Boolean).join(' ')} style={{ background: color }}>
+        <input
+          ref={picker}
+          id={fieldId}
+          type="color"
+          className={styles.picker}
+          value={color}
+          disabled={disabled}
+          onChange={(event) => {
+            setInternal(event.target.value);
+            setDraft(null);
+            onChange?.(event);
+          }}
+          {...rest}
+        />
+      </span>
+    );
+
+    if (simple) {
+      return (
+        <div className={[styles.simple, className].filter(Boolean).join(' ')}>
+          <label htmlFor={fieldId} className={styles.label}>{label}</label>
+          {swatch}
+        </div>
+      );
+    }
+
     return (
       <div className={[styles.field, className].filter(Boolean).join(' ')}>
         <label htmlFor={fieldId} className={styles.label}>{label}</label>
 
         <div className={[styles.control, disabled && styles.disabled].filter(Boolean).join(' ')}>
-          <span className={styles.swatch} style={{ background: color }}>
-            <input
-              ref={picker}
-              id={fieldId}
-              type="color"
-              className={styles.picker}
-              value={color}
-              disabled={disabled}
-              onChange={(event) => {
-                setInternal(event.target.value);
-                setDraft(null);
-                onChange?.(event);
-              }}
-              {...rest}
-            />
-          </span>
+          {swatch}
           <input
             type="text"
             className={styles.hex}
