@@ -41,7 +41,8 @@ writeFileSync(
       moduleResolution: 'bundler',
       paths: { '@darcysm/bastet-ui': ['../src/index.ts'] },
     },
-    include: ['.', '../src/vite-env.d.ts'],
+    // Listed one by one: TypeScript's folder globs skip dot-directories
+    files: ['css.d.ts', '../src/vite-env.d.ts', ...examples.map((_, i) => `example-${i + 1}.tsx`)],
   }),
 );
 
