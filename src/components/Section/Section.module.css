@@ -1,0 +1,30 @@
+.section {
+  scroll-margin-top: 72px;
+}
+
+.inner {
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) clamp(16px, 3vw, 24px);
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.header .lead {
+  max-width: 62ch;
+  padding-top: 10px;
+}
+
+.center .lead {
+  margin-inline: auto;
+}
+
+/* Swap the tokens so every child adapts without extra props */
+.inverted {
+  --bst-text: var(--bst-bg-base);
+  --bst-text-secondary: var(--bst-bg-base);
+  --bst-border: color-mix(in srgb, var(--bst-bg-base) 30%, transparent);
+  background: var(--bst-text-base);
+  color: var(--bst-bg-base);
+}

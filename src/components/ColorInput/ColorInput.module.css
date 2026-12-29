@@ -1,0 +1,21 @@
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  font-family: var(--bst-font-family);
+  color: var(--bst-text);
+}
+
+.input {
+  width: 64px;
+  height: 40px;
+  padding: 3px;
+  border: 1px solid var(--bst-border);
+  border-radius: var(--bst-radius);
+  background: none;
+  cursor: pointer;
+}
+
+.input:disabled { cursor: not-allowed; opacity: 0.5; }

@@ -49,6 +49,44 @@ Bastet UI provides multiple built-in themes that can be dynamically switched thr
 
 ---
 
+## Layout, Data & Controls
+
+```tsx
+<Section title="Work" description="Selected projects" tone="inverted">
+  <Split ratio="wide-start" align="center">
+    <Stack gap={12}>…</Stack>
+    <StatList items={[{ value: 6, label: 'built-in themes' }]} />
+  </Split>
+</Section>
+```
+
+- `Section`: `title`, `description`, `level` (1-3), `tone` (`default` | `inverted`), `align`, `maxWidth`.
+- `Split`: two children; `ratio` (`even` | `wide-start` | `wide-end` | `sidebar`), `align`, `reverse`. Stacks under 860px.
+- `Stack`: `direction` (`column` | `row`), `gap` in pixels.
+- `StatList`: `items` of `{ value, label }`.
+- `CodeBlock`: `code`, `copyable`, `copyLabel`, `onCopy`, `onCopyError`.
+- `ColorInput`, `Slider`, `Switch`: native input props plus a required `label`.
+- `ExpandingPanels`: `items` of `{ id, label, art?, content?, background?, labelStyle? }`, `value`, `onValueChange`.
+- `contrastRatio(a, b)` and `readableOn(background)`: WCAG helpers for 6-digit hex colors.
+
+## Custom Themes
+
+```tsx
+const myTheme: BstSeedTokens = {
+  colorPrimary: '#B83200',
+  colorBgBase: '#FFD24A',
+  colorTextBase: '#2E1300',
+  borderRadius: 8,
+  fontFamily: "'Fredoka', sans-serif",
+};
+
+<BstThemeProvider theme={myTheme}>…</BstThemeProvider>
+```
+
+Type the object as `BstSeedTokens`. `mode` is inferred from the background, and the text color on the primary is chosen for contrast.
+
+---
+
 ## Development & Build Scripts
 
 If you are contributing to or developing the library locally:

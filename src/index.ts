@@ -81,3 +81,23 @@ export type { CopyPillProps } from './components/CopyPill';
 
 export { Tooltip } from './components/Tooltip';
 export type { TooltipProps } from './components/Tooltip';
+
+// Layout, data and controls
+export { Section } from './components/Section';
+export type { SectionProps } from './components/Section';
+export { Split } from './components/Split';
+export type { SplitProps } from './components/Split';
+export { Stack } from './components/Stack';
+export type { StackProps } from './components/Stack';
+export { StatList } from './components/StatList';
+export type { StatListProps, Stat } from './components/StatList';
+export { CodeBlock } from './components/CodeBlock';
+export type { CodeBlockProps } from './components/CodeBlock';
+export { ColorInput } from './components/ColorInput';
+export type { ColorInputProps } from './components/ColorInput';
+export { Slider } from './components/Slider';
+export type { SliderProps } from './components/Slider';
+export { Switch } from './components/Switch';
+export type { SwitchProps } from './components/Switch';
+export { ExpandingPanels } from './components/ExpandingPanels';
+export type { ExpandingPanelsProps, ExpandingPanel } from './components/ExpandingPanels';

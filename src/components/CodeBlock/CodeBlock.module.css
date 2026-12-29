@@ -1,0 +1,24 @@
+.block {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--bst-radius);
+  background: #16181d;
+  color: #eceff4;
+}
+
+.pre {
+  overflow-x: auto;
+  padding: 20px;
+  font: 400 0.875rem/1.65 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.block .copy {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+/* Keeps the button off the code on narrow screens */
+@media (max-width: 600px) {
+  .copyable .pre { padding-top: 60px; }
+}

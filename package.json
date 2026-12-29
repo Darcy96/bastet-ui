@@ -1,6 +1,6 @@
 {
   "name": "@darcysm/bastet-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Bastet UI — An accessible, multi-themed React component library powered by Radix UI primitives and CSS tokens",
   "type": "module",
   "main": "./dist/bastet-ui.cjs.js",
