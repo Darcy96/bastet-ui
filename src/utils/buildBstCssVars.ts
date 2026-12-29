@@ -27,6 +27,7 @@ export function buildBstCssVars(token: BstThemeTokens): Record<string, string> {
     '--bst-border': token.colorBorder,
     '--bst-radius': `${token.borderRadius}px`,
     '--bst-font-family': token.fontFamily,
+    '--bst-heading-font-family': token.headingFontFamily,
     '--bst-error': token.colorError,
     '--bst-error-hover': token.colorErrorHover,
     '--bst-error-active': token.colorErrorActive,

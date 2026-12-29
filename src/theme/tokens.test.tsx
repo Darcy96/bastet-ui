@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { BstThemeProvider } from './BstThemeProvider';
 import { resolveTokens, themes, type BstSeedTokens } from './tokens';
 import { Button } from '../components/Button';
+import { Heading } from '../components/Typography';
 import { contrastRatio, readableOn } from '../utils/colors';
 
 const seed: BstSeedTokens = {
@@ -35,6 +36,18 @@ describe('custom themes', () => {
   it('keeps the designed text color of the presets', () => {
     expect(themes.pink.colorTextLightSolid).toBe('#FFFFFF');
     expect(themes['black-metal'].colorTextLightSolid).toBe('#0A0A0A');
+  });
+
+  it('lets headings use their own font', () => {
+    render(
+      <BstThemeProvider theme={{ ...seed, headingFontFamily: 'Georgia' }}>
+        <Heading level={2}>Title</Heading>
+        <Button>Save</Button>
+      </BstThemeProvider>,
+    );
+    expect(screen.getByRole('heading').style.fontFamily).toBe('Georgia');
+    expect(screen.getByRole('button').style.fontFamily).toBe('serif');
+    expect(resolveTokens(seed).headingFontFamily).toBe('serif');
   });
 
   it('exposes contrast helpers', () => {

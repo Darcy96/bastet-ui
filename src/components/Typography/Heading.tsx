@@ -51,7 +51,7 @@ export const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(
         className={classNames}
         data-theme={themeName}
         style={{
-          fontFamily: token.fontFamily,
+          fontFamily: token.headingFontFamily,
           ...style,
         }}
         {...rest}

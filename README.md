@@ -87,6 +87,29 @@ Type the object as `BstSeedTokens`. `mode` is inferred from the background, and 
 
 ---
 
+## Using Your Own Font
+
+Load the font in your app (Google Fonts, `@font-face` or `@fontsource/*`), then name it in the theme. `fontFamily` styles text, buttons and fields; `headingFontFamily` is optional and styles `Heading`.
+
+```tsx
+const brand: BstSeedTokens = {
+  colorPrimary: '#1677FF',
+  colorBgBase: '#FFFFFF',
+  colorTextBase: '#111111',
+  borderRadius: 8,
+  fontFamily: "'Poppins', sans-serif",
+  headingFontFamily: "'Playfair Display', serif",
+};
+```
+
+## For AI Assistants
+
+The package ships [`llms.txt`](./llms.txt), a reference of what the library can and cannot do. Assistants do not always open it on their own, so add this to your project's `AGENTS.md` or `CLAUDE.md`:
+
+```md
+Before using @darcysm/bastet-ui, read node_modules/@darcysm/bastet-ui/llms.txt and use only the props it lists.
+```
+
 ## Development & Build Scripts
 
 If you are contributing to or developing the library locally:

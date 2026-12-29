@@ -1,385 +1,60 @@
 # @darcysm/bastet-ui
 
-> A modern, accessible, multi-themed React component library built with TypeScript, Radix UI primitives, and a zero-dependency Native CSS Token Engine.
+> Accessible, themeable React component library built on Radix UI primitives, CSS Modules and CSS custom properties. This file is the reference for AI assistants: use only the props listed here or in the package's TypeScript types.
 
-## Overview
+- Version: 0.3.0
+- Peer dependencies: `react` and `react-dom` 18 or 19
+- No Tailwind, no CSS-in-JS runtime, no Ant Design
 
-`@darcysm/bastet-ui` provides accessible, high-performance UI components with first-class theme switching. Components are unstyled at the logic layer via Radix UI primitives and styled with scoped CSS Modules powered by CSS custom properties.
-
-- **Package**: `@darcysm/bastet-ui`
-- **Version**: `0.2.0`
-- **Framework**: React 18+ / React 19+
-- **Styling**: Scoped CSS Modules + CSS Custom Properties (No Tailwind, No runtime CSS-in-JS, No Ant Design)
-- **Accessibility**: WAI-ARIA compliant via Radix UI primitives (`@radix-ui/react-*`)
-- **Theme Presets**: 6 built-in themes (Light, Dark, Oriental, Black Metal, Pink, Popayán Ciudad Blanca)
-
----
-
-## Installation
+## Setup
 
 ```bash
-# npm
 npm install @darcysm/bastet-ui
-
-# bun
-bun add @darcysm/bastet-ui
-
-# pnpm
-pnpm add @darcysm/bastet-ui
-
-# yarn
-yarn add @darcysm/bastet-ui
 ```
 
-### Peer Dependencies
-Ensure `react` and `react-dom` are installed in your project:
-```bash
-npm install react react-dom
-```
-
----
-
-## Quick Start
-
-### 1. Import CSS Styles
-Import the library styles once in your root layout or entry file (`App.tsx`, `main.tsx`, or `layout.tsx`):
+Import the stylesheet once and wrap the app in `BstThemeProvider`:
 
 ```tsx
-import '@darcysm/bastet-ui/styles.css';
-```
-
-### 2. Wrap your application with `BstThemeProvider`
-
-```tsx
-import React from 'react';
 import { BstThemeProvider, Button } from '@darcysm/bastet-ui';
 import '@darcysm/bastet-ui/styles.css';
 
 export default function App() {
   return (
-    <BstThemeProvider themeName="dark">
-      <main>
-        <Button variant="primary">Hello Bastet UI</Button>
-      </main>
+    <BstThemeProvider theme="light">
+      <Button variant="primary">Hello</Button>
     </BstThemeProvider>
   );
 }
 ```
 
----
+`BstThemeProvider` props: `theme` (a preset name or a theme object, default `light`), `performanceMode` (`auto` | `always` | `never`; `auto` follows the OS reduced-motion setting, `always` turns motion off). It already includes `ToastProvider`.
 
-## Theme System
+## Themes
 
-### Available Theme Presets
-The library includes 6 curated themes:
+Presets: `light`, `dark`, `oriental`, `black-metal`, `pink`, `white-city`.
 
-| `ThemeName` | Description | Typical Palette |
-| :--- | :--- | :--- |
-| `'light'` | Crisp modern light theme | Clean slate, vibrant purple primary |
-| `'dark'` | Deep dark theme | Dark obsidian background, bright accent |
-| `'oriental'` | Asian-inspired aesthetic | Warm crimson reds, jade greens, soft paper |
-| `'black-metal'` | High-contrast monochromatic | Pure dark backgrounds, stark silver/white accents |
-| `'pink'` | Vibrant playful palette | Bubblegum pinks, magenta, soft pastels |
-| `'popayan-ciudad-blanca'` | Colonial Popayán heritage | White facades, colonial tile brown/gold, Cinzel serif typography |
-
-### `useBstTheme` Hook
-Access and toggle themes dynamically anywhere in your component tree:
+The provider is controlled: your app keeps the current theme in state and passes it down.
 
 ```tsx
-import { useBstTheme, Button } from '@darcysm/bastet-ui';
+import { useState } from 'react';
+import { BstThemeProvider, ThemeSwitcher, type ThemeName } from '@darcysm/bastet-ui';
 
-function ThemeControls() {
-  const { currentTheme, setTheme, themeNames, tokens } = useBstTheme();
+export function Root() {
+  const [theme, setTheme] = useState<ThemeName>('dark');
 
   return (
-    <div>
-      <p>Current: {currentTheme}</p>
-      <Button onClick={() => setTheme('popayan-ciudad-blanca')}>
-        Switch to Ciudad Blanca
-      </Button>
-    </div>
+    <BstThemeProvider theme={theme}>
+      <ThemeSwitcher activeTheme={theme} onThemeChange={setTheme} variant="dropdown" />
+    </BstThemeProvider>
   );
 }
 ```
 
-### Custom Token Overrides
-You can customize design tokens when initializing `BstThemeProvider`:
+### Custom theme
 
 ```tsx
-<BstThemeProvider
-  themeName="dark"
-  customTokens={{
-    colorPrimary: '#8b5cf6',
-    borderRadius: 8,
-  }}
->
-  <App />
-</BstThemeProvider>
-```
+import { BstThemeProvider, type BstSeedTokens } from '@darcysm/bastet-ui';
 
----
-
-## Core Components Reference
-
-### 1. Button
-Polymorphic, accessible button supporting `@radix-ui/react-slot` composition via `asChild`.
-
-```tsx
-import { Button } from '@darcysm/bastet-ui';
-
-// Standard button
-<Button variant="primary" size="medium" onClick={() => console.log('clicked')}>
-  Click Me
-</Button>
-
-// Variants: 'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost' | 'danger'
-// Sizes: 'small' | 'medium' | 'large'
-// States: loading, disabled, fullWidth
-
-// Composition with asChild (e.g. Next.js Link or React Router Link)
-<Button asChild variant="outline">
-  <a href="/projects">Go to Projects</a>
-</Button>
-```
-
-### 2. Select
-Accessible dropdown select powered by `@radix-ui/react-select`. Includes automatic collision detection and mobile-friendly viewport bounding.
-
-```tsx
-import { Select } from '@darcysm/bastet-ui';
-
-const options = [
-  { value: 'en', label: 'English' },
-  { value: 'es', label: 'Español' },
-  { value: 'fr', label: 'Français', disabled: true },
-];
-
-function LanguageSelector() {
-  const [lang, setLang] = React.useState('es');
-
-  return (
-    <Select
-      label="Choose Language"
-      value={lang}
-      onChange={setLang}
-      options={options}
-      placeholder="Select an option"
-      size="medium" // 'small' | 'medium' | 'large'
-    />
-  );
-}
-```
-
-### 3. Modal
-Dialog modal powered by `@radix-ui/react-dialog`. Accessible with automatic focus trapping, escape key dismiss, and smooth overlay backdrop.
-
-```tsx
-import { Modal, Button } from '@darcysm/bastet-ui';
-
-function ContactModal() {
-  const [isOpen, setIsOpen] = React.useState(false);
-
-  return (
-    <>
-      <Button onClick={() => setIsOpen(true)}>Open Modal</Button>
-      <Modal
-        open={isOpen}
-        onOpenChange={setIsOpen}
-        title="Get in Touch"
-        description="Send a message directly to my inbox."
-        size="medium" // 'small' | 'medium' | 'large' | 'full'
-        footer={
-          <>
-            <Button variant="ghost" onClick={() => setIsOpen(false)}>Cancel</Button>
-            <Button variant="primary" onClick={() => setIsOpen(false)}>Confirm</Button>
-          </>
-        }
-      >
-        <p>Modal body content goes here.</p>
-      </Modal>
-    </>
-  );
-}
-```
-
-### 4. Dropdown
-Context/action menu powered by `@radix-ui/react-dropdown-menu`. Automatically detects boundaries so it never clips off-screen on mobile.
-
-```tsx
-import { Dropdown, Button } from '@darcysm/bastet-ui';
-
-function UserMenu() {
-  const items = [
-    { id: 'profile', label: 'Profile', onClick: () => navigate('/profile') },
-    { id: 'settings', label: 'Settings', onClick: () => navigate('/settings') },
-    { id: 'sep-1', label: '', separator: true },
-    { id: 'logout', label: 'Log out', danger: true, onClick: () => logout() },
-  ];
-
-  return (
-    <Dropdown
-      trigger={<Button variant="ghost">Options ▾</Button>}
-      items={items}
-      placement="bottom-end"
-    />
-  );
-}
-```
-
-### 5. Tooltip
-Accessible tooltip powered by `@radix-ui/react-tooltip` with dynamic arrow and collision padding.
-
-```tsx
-import { Tooltip, Button } from '@darcysm/bastet-ui';
-
-<Tooltip content="Copy link to clipboard" placement="top">
-  <Button variant="outline">Share</Button>
-</Tooltip>
-```
-
-### 6. Card
-Flexible container card with optional header, body, footer, and image cover.
-
-```tsx
-import { Card, CardHeader, CardBody, CardFooter, Button } from '@darcysm/bastet-ui';
-
-<Card hoverable bordered>
-  <CardHeader title="Project Title" extra={<Button size="small">Visit</Button>} />
-  <CardBody>
-    <p>Card description and content details.</p>
-  </CardBody>
-  <CardFooter>
-    <span>Updated 2 days ago</span>
-  </CardFooter>
-</Card>
-```
-
-### 7. Badge
-Status, count, and tag badges.
-
-```tsx
-import { Badge } from '@darcysm/bastet-ui';
-
-// Status badge
-<Badge status="success" text="Online" />
-
-// Count badge on elements
-<Badge count={5}>
-  <div style={{ width: 40, height: 40, background: '#eee' }} />
-</Badge>
-
-// Tag variant
-<Badge variant="pill" color="primary">React</Badge>
-```
-
-### 8. Typography (`Heading` & `Text`)
-Responsive typography with semantic HTML rendering and responsive fluid clamping.
-
-```tsx
-import { Heading, Text } from '@darcysm/bastet-ui';
-
-// Headings
-<Heading as="h1" size="2xl" weight="bold">
-  Portfolio Title
-</Heading>
-
-// Text
-<Text variant="secondary" size="medium">
-  Frontend Developer specializing in high-performance web applications.
-</Text>
-```
-
-### 9. FormField (`Input` & `Textarea`)
-Form inputs with accessible labels, helper text, and error states.
-
-```tsx
-import { Input, Textarea } from '@darcysm/bastet-ui';
-
-<Input
-  label="Email Address"
-  placeholder="you@example.com"
-  type="email"
-  required
-  helperText="We will never share your email."
-/>
-
-<Textarea
-  label="Message"
-  placeholder="Type your message..."
-  rows={4}
-/>
-```
-
-### 10. Toast Notification System
-Lightweight notification system with `ToastProvider` and `useToast`.
-
-```tsx
-import { ToastProvider, useToast, Button } from '@darcysm/bastet-ui';
-
-// Wrap near app root:
-// <ToastProvider position="bottom-right"><App /></ToastProvider>
-
-function TriggerButton() {
-  const { showToast } = useToast();
-
-  return (
-    <Button
-      onClick={() =>
-        showToast({
-          title: 'Message sent!',
-          type: 'success', // 'success' | 'error' | 'info' | 'warning'
-          duration: 3000,
-        })
-      }
-    >
-      Send
-    </Button>
-  );
-}
-```
-
-### 11. Theme & Language Switchers
-Ready-to-use controls for theme and locale switching:
-
-```tsx
-import { ThemeSwitcher, LanguageSwitcher } from '@darcysm/bastet-ui';
-
-<ThemeSwitcher size="medium" />
-<LanguageSwitcher
-  currentLanguage="es"
-  onLanguageChange={(lang) => setLocale(lang)}
-  options={[
-    { code: 'es', label: 'Español' },
-    { code: 'en', label: 'English' },
-  ]}
-/>
-```
-
----
-
-### 12. Layout, data and controls
-
-```tsx
-<Section title="Work" description="Selected projects" tone="inverted">
-  <Split ratio="wide-start" align="center">
-    <Stack gap={12}>…</Stack>
-    <StatList items={[{ value: 6, label: 'built-in themes' }]} />
-  </Split>
-</Section>
-```
-
-- `Section`: `title`, `description`, `level` (1-3), `tone` (`default` | `inverted`), `align`, `maxWidth`.
-- `Split`: two children; `ratio` (`even` | `wide-start` | `wide-end` | `sidebar`), `align`, `reverse`. Stacks under 860px.
-- `Stack`: `direction` (`column` | `row`), `gap` in pixels.
-- `StatList`: `items` of `{ value, label }`.
-- `CodeBlock`: `code`, `copyable`, `copyLabel`, `onCopy`, `onCopyError`.
-- `ColorInput`, `Slider`, `Switch`: native input props plus a required `label`. `ColorInput` has `variant` `detailed` (default: editable hex code and optional `swatches`) or `simple` (label and color dot).
-- `ExpandingPanels`: `items` of `{ id, label, art?, content?, background?, labelStyle? }`, `value`, `onValueChange`.
-- `contrastRatio(a, b)` and `readableOn(background)`: WCAG helpers for 6-digit hex colors.
-
-### Custom themes
-
-```tsx
 const myTheme: BstSeedTokens = {
   colorPrimary: '#B83200',
   colorBgBase: '#FFD24A',
@@ -388,34 +63,321 @@ const myTheme: BstSeedTokens = {
   fontFamily: "'Fredoka', sans-serif",
 };
 
-<BstThemeProvider theme={myTheme}>…</BstThemeProvider>
+export function Themed({ children }: { children: React.ReactNode }) {
+  return <BstThemeProvider theme={myTheme}>{children}</BstThemeProvider>;
+}
 ```
 
-Type the object as `BstSeedTokens`. `mode` is inferred from the background, and the text color on the primary is chosen for contrast.
+- Required: `colorPrimary`, `colorBgBase`, `colorTextBase` (6-digit hex), `borderRadius` (number, px), `fontFamily`.
+- Optional: `headingFontFamily`, `mode`, and any other key of `BstThemeTokens` (`colorBorder`, `colorBgContainer`, `colorBgElevated`, `colorTextSecondary`, `colorError`, ...).
+- `mode` is inferred from the background. The text color on the primary is chosen for contrast; override with `colorTextLightSolid`.
+- Always annotate the object with `BstSeedTokens`, and define it outside the component or memoize it.
 
----
+### Using your own font
 
-## Design System Rules & Best Practices
+The library does not load your fonts. Load the font in your app, then name it in the theme:
 
-1. **Always import `@darcysm/bastet-ui/styles.css` once** at the application entrypoint.
-2. **Never apply hardcoded positioning overrides** to Radix portaled components (`Modal`, `Dropdown`, `Tooltip`, `Select`). They compute collision-aware floating coordinates dynamically.
-3. **Use `asChild` for router links:** Use `<Button asChild><Link href="...">...</Link></Button>` to avoid nested clickable element issues.
-4. **Use CSS variables for theme-aware custom styling:**
-   - `--bst-color-primary`
-   - `--bst-color-bg-base`
-   - `--bst-color-text-base`
-   - `--bst-border-radius-base`
-   - `--bst-font-family-base`
-   - `--bst-font-family-heading`
+1. Load it: a `<link>` to Google Fonts, an `@font-face` rule, or a package such as `@fontsource/poppins`.
+2. Put the family name in `fontFamily` (text, buttons, fields) and optionally `headingFontFamily` (`Heading`).
 
----
+```tsx
+import { BstThemeProvider, Heading, Text, type BstSeedTokens } from '@darcysm/bastet-ui';
 
-## AI Assistant Prompt Instructions
+const brand: BstSeedTokens = {
+  colorPrimary: '#1677FF',
+  colorBgBase: '#FFFFFF',
+  colorTextBase: '#111111',
+  borderRadius: 8,
+  fontFamily: "'Poppins', sans-serif",
+  headingFontFamily: "'Playfair Display', serif",
+};
 
-When generating code using `@darcysm/bastet-ui`:
-- Import components directly from `'@darcysm/bastet-ui'`.
-- Do **not** import from `antd` or `@ant-design/*`; Bastet UI does not depend on Ant Design.
-- Use `BstThemeProvider` with one of the valid `themeName` strings: `'light'`, `'dark'`, `'oriental'`, `'black-metal'`, `'pink'`, `'popayan-ciudad-blanca'`.
-- For `Select`, pass `options={[{ value: 'val', label: 'Label' }]}` and `onChange={(val) => ...}`.
-- For `Modal`, pass `open`, `onOpenChange`, `title`, and optional `footer`.
-- For `Dropdown`, pass `trigger={<Element />}` and `items={[{ id: '1', label: 'Text', onClick: fn }]}`.
+export const Page = () => (
+  <BstThemeProvider theme={brand}>
+    <Heading level={1}>Playfair title</Heading>
+    <Text>Poppins body</Text>
+  </BstThemeProvider>
+);
+```
+
+With Next.js `next/font`, pass the generated family name:
+
+```jsx
+const poppins = Poppins({ subsets: ['latin'], weight: ['400', '600'] });
+const brand = { /* ...colors and radius */ fontFamily: poppins.style.fontFamily };
+```
+
+To change only the font of a preset, spread it:
+
+```tsx
+import { BstThemeProvider, themes, type BstThemeTokens } from '@darcysm/bastet-ui';
+
+const darkPoppins: BstThemeTokens = {
+  ...themes.dark,
+  fontFamily: "'Poppins', sans-serif",
+  headingFontFamily: "'Poppins', sans-serif",
+};
+
+export const Themed = () => <BstThemeProvider theme={darkPoppins}>...</BstThemeProvider>;
+```
+
+A theme object does not get the extra per-preset styling (for example the Black Metal or Pink effects); those apply only when `theme` is a preset name.
+
+### Reading the theme
+
+```tsx
+import { useBstTheme } from '@darcysm/bastet-ui';
+
+export function Debug() {
+  const { themeName, token, performanceMode } = useBstTheme();
+  return <pre>{themeName} {token.colorPrimary} {performanceMode}</pre>;
+}
+```
+
+Also exported: `themes`, `themeNames`, `resolveTokens(seed)`, `lightTheme`, `darkTheme`, `orientalTheme`, `blackMetalTheme`, `pinkTheme`, `whiteCityTheme`, `contrastRatio(a, b)`, `readableOn(background)`.
+
+### CSS variables for your own styles
+
+`--bst-primary`, `--bst-primary-hover`, `--bst-primary-active`, `--bst-primary-rgb`, `--bst-on-primary`, `--bst-bg-base`, `--bst-bg-container`, `--bst-bg-elevated`, `--bst-text`, `--bst-text-base`, `--bst-text-secondary`, `--bst-border`, `--bst-radius`, `--bst-font-family`, `--bst-heading-font-family`, `--bst-error`, `--bst-error-hover`, `--bst-error-active`, `--bst-success`, `--bst-warning`, `--bst-info`.
+
+## Components
+
+Sizes are always `sm` | `md` | `lg` (some components only `sm` | `md`), never `small` or `medium`.
+
+### Button, Badge, Card
+
+```tsx
+import { Badge, Button, Card, CardBody, CardFooter, CardHeader } from '@darcysm/bastet-ui';
+
+export const Example = () => (
+  <Card hoverable>
+    <CardHeader>Project</CardHeader>
+    <CardBody>
+      <Badge color="success" variant="solid" size="sm">Live</Badge>
+    </CardBody>
+    <CardFooter>
+      <Button variant="primary" size="md">Save</Button>
+      <Button variant="ghost" htmlType="submit" fullWidth disabled>Send</Button>
+      <Button asChild variant="secondary">
+        <a href="/projects">Projects</a>
+      </Button>
+    </CardFooter>
+  </Card>
+);
+```
+
+- `Button`: `variant` `primary` | `secondary` | `ghost` | `danger`; `size`; `fullWidth`; `htmlType` (use this instead of `type`); `asChild` to render a router link. No `loading` prop.
+- `Badge`: `variant` `solid` | `outline` | `ghost`; `color` `primary` | `success` | `warning` | `error` | `info` | `default` or any hex; `size`.
+- `Card`: `hoverable`. `CardHeader`, `CardBody`, `CardFooter` take normal `div` props.
+
+### Typography
+
+```tsx
+import { Heading, Text } from '@darcysm/bastet-ui';
+
+export const Example = () => (
+  <>
+    <Heading level={2} highlight align="center">Title</Heading>
+    <Text variant="secondary" size="lg" weight="medium" noMargin>Body</Text>
+  </>
+);
+```
+
+- `Heading`: `level` 1-6, `highlight`, `accent`, `align`, `noMargin`.
+- `Text`: `variant` `default` | `secondary` | `primary` | `success` | `warning` | `error`; `size`; `weight` `normal` | `medium` | `bold`; `align`; `inline`; `noMargin`.
+
+### Form fields
+
+```tsx
+import { useState } from 'react';
+import { ColorInput, Input, Select, Slider, Switch, Textarea } from '@darcysm/bastet-ui';
+
+export function Example() {
+  const [lang, setLang] = useState('es');
+  const [radius, setRadius] = useState(8);
+
+  return (
+    <>
+      <Input label="Email" type="email" error="Required" />
+      <Textarea label="Message" rows={4} />
+      <Select
+        label="Language"
+        placeholder="Pick one"
+        value={lang}
+        onValueChange={setLang}
+        options={[
+          { value: 'es', label: 'Español' },
+          { value: 'en', label: 'English' },
+        ]}
+      />
+      <ColorInput label="Primary" defaultValue="#c25e3e" swatches={['#c25e3e', '#1677ff']} />
+      <ColorInput label="Accent" variant="simple" onChange={(e) => console.log(e.target.value)} />
+      <Slider label="Radius" min={0} max={28} value={radius} onChange={(e) => setRadius(Number(e.target.value))} />
+      <Switch label="Notifications" defaultChecked onChange={(e) => console.log(e.target.checked)} />
+    </>
+  );
+}
+```
+
+- `Input`, `Textarea`: native props plus `label`, `error`. Refs are forwarded, so `react-hook-form`'s `register` works. No `helperText`.
+- `Select`: `options` `{ value, label, disabled? }[]`, `value`, `defaultValue`, `onValueChange`, `label`, `error`, `placeholder`, `name`, `disabled`. Option values cannot be empty strings.
+- `ColorInput`: `variant` `detailed` (default, editable hex and `swatches`) or `simple`. `value` and `defaultValue` are 6-digit hex.
+- `Slider`, `Switch`: native input props plus `label`.
+- `label` is required on `ColorInput`, `Slider` and `Switch`.
+
+### Overlays
+
+```tsx
+import { useState } from 'react';
+import { Button, Dropdown, Modal, Tooltip } from '@darcysm/bastet-ui';
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open</Button>
+      <Modal isOpen={open} onClose={() => setOpen(false)} title="Contact">
+        <p>Body</p>
+      </Modal>
+
+      <Dropdown>
+        <Dropdown.Trigger>
+          <Button variant="ghost">Options</Button>
+        </Dropdown.Trigger>
+        <Dropdown.Content align="end">
+          <Dropdown.Item icon="✏️" onClick={() => console.log('edit')}>Edit</Dropdown.Item>
+          <Dropdown.Item disabled>Delete</Dropdown.Item>
+        </Dropdown.Content>
+      </Dropdown>
+
+      <Tooltip content="Copy link" side="top">
+        <Button variant="secondary">Share</Button>
+      </Tooltip>
+    </>
+  );
+}
+```
+
+- `Modal`: `isOpen`, `onClose`, `title`, `children`, `className`. No `open`, `footer` or `size`.
+- `Dropdown`: compose with `Dropdown.Trigger`, `Dropdown.Content` (`align`, `sideOffset`) and `Dropdown.Item` (`icon`, `disabled`, `onSelect`, `onClick`). No `items` prop.
+- `Tooltip`: `content` (string), `side`, `delayDuration`. No `placement`.
+- Do not override the positioning of these portaled elements.
+
+### Toasts
+
+```tsx
+import { Button, useToast } from '@darcysm/bastet-ui';
+
+export function SaveButton() {
+  const toast = useToast();
+  return <Button onClick={() => toast.success('Saved', { title: 'Done', duration: 3000 })}>Save</Button>;
+}
+```
+
+Methods: `success`, `error`, `info`, `warning`. Call inside `BstThemeProvider`. Add a `ToastProvider` only to change `position` or `maxToasts`.
+
+### Layout
+
+```tsx
+import { Section, Split, Stack, StatList, Text } from '@darcysm/bastet-ui';
+
+export const Example = () => (
+  <Section id="work" title="Work" description="Selected projects" tone="inverted">
+    <Split ratio="wide-start" align="center">
+      <Stack gap={12}>
+        <Text>Left column</Text>
+        <Stack direction="row" gap={8}>
+          <Text inline>One</Text>
+          <Text inline>Two</Text>
+        </Stack>
+      </Stack>
+      <StatList items={[{ value: 6, label: 'built-in themes' }]} />
+    </Split>
+  </Section>
+);
+```
+
+- `Section`: a page section with centered content. `title`, `description`, `level` 1-3, `tone` `default` | `inverted`, `align` `left` | `center`, `maxWidth`.
+- `Split`: two columns that stack under 860px; give it two children. `ratio` `even` | `wide-start` | `wide-end` | `sidebar`; `align` `start` | `center` | `end`; `reverse`.
+- `Stack`: spaces any number of children. `direction` `column` (default) | `row` (wraps); `gap` in px (default 16).
+- `StatList`: `items` `{ value, label }[]`.
+
+### Content
+
+```tsx
+import { useState } from 'react';
+import { Carousel, CodeBlock, CopyPill, ExpandingPanels, ExperienceTimeline, List, ListItem } from '@darcysm/bastet-ui';
+
+export function Example() {
+  const [panel, setPanel] = useState('a');
+
+  return (
+    <>
+      <CodeBlock code="npm i @darcysm/bastet-ui" copyable copyLabel="Copy" onCopy={() => {}} />
+      <CopyPill value="hello@example.com" />
+      <ExpandingPanels
+        value={panel}
+        onValueChange={setPanel}
+        items={[
+          { id: 'a', label: 'First', content: <p>Open content</p>, background: '#dcebff' },
+          { id: 'b', label: 'Second' },
+        ]}
+      />
+      <ExperienceTimeline
+        layout="auto"
+        items={[{ id: 1, date: '2025', role: 'Engineer', company: 'Acme', location: 'Remote', stack: ['React'], detailedDescription: ['Shipped it'] }]}
+      />
+      <List variant="shape">
+        <ListItem>Item</ListItem>
+      </List>
+      <Carousel items={[<div key="1">Slide 1</div>, <div key="2">Slide 2</div>]} />
+    </>
+  );
+}
+```
+
+- `CodeBlock`: `code`, `copyable`, `copyLabel`, `onCopy`, `onCopyError`. No syntax highlighting.
+- `CopyPill`: `value`, `label`, `onCopy`.
+- `ExpandingPanels`: `items` `{ id, label, art?, content?, background?, labelStyle? }[]`, `value`, `onValueChange`.
+- `List`: `variant` `shape` | `icon` | `none`; `ListItem`: `customIcon`.
+
+### Page shell
+
+```tsx
+import { Footer, HeroCreativeLayout, LanguageSwitcher, Navbar, Heading } from '@darcysm/bastet-ui';
+
+export const Example = () => (
+  <>
+    <Navbar
+      sticky
+      brand="Acme"
+      links={[{ label: 'Work', href: '#work' }]}
+      languageSwitcherSlot={
+        <LanguageSwitcher
+          activeLocale="en"
+          locales={[{ value: 'en', label: 'EN' }, { value: 'es', label: 'ES' }]}
+          onLocaleChange={(locale) => console.log(locale)}
+          variant="dropdown"
+        />
+      }
+    />
+    <HeroCreativeLayout titleSlot={<Heading level={1}>Hi</Heading>} />
+    <Footer socials={[{ platform: 'github', url: 'https://github.com' }]} copyright="© Acme" />
+  </>
+);
+```
+
+- `Navbar`: `brand`, `links`, `onThemeChange` (shows the theme switcher), `activeTheme`, `themeSwitcherVariant`, `renderLink`, `languageSwitcherSlot`, `performanceToggleSlot`, `sticky`.
+- `Footer`: `socials` (`github` | `linkedin` | `twitter` | `email`), `copyright`, `children`.
+- `HeroCreativeLayout`: `titleSlot` (required), `descriptionSlot`, `actionsSlot`, `visualContentSlot`, `mobileCarouselItems`, `navbarSlot`.
+
+## Next.js and server rendering
+
+- The package is marked `'use client'`, so Server Components can render its components with serializable props.
+- Functions (`onClick`, `onValueChange`) and dot subcomponents (`Dropdown.Item`) only work inside your own Client Components.
+- Import `@darcysm/bastet-ui/styles.css` in the root layout.
+
+## What the library does not include
+
+Table, tabs, accordion, checkbox, radio group, date picker, spinner, pagination, avatar and icon set. Build those yourself with the CSS variables above, and do not import them from this package.

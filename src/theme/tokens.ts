@@ -49,7 +49,10 @@ export interface BstThemeTokens {
   colorFillAlter: string;
 
   borderRadius: number;
+  /** Font for body text, buttons and fields */
   fontFamily: string;
+  /** Font for `Heading`. Same as `fontFamily` unless a theme sets it */
+  headingFontFamily: string;
   mode: 'light' | 'dark';
 }
 
@@ -109,6 +112,7 @@ export function resolveTokens(seed: BstSeedTokens): BstThemeTokens {
 
     borderRadius: seed.borderRadius,
     fontFamily: seed.fontFamily,
+    headingFontFamily: seed.headingFontFamily || seed.fontFamily,
     mode: isDark ? 'dark' : 'light',
   };
 }

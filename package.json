@@ -28,10 +28,11 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "lint": "tsc --noEmit",
+    "check:docs": "node scripts/check-docs.mjs",
     "test": "vitest",
     "test:run": "vitest run",
     "preview": "vite preview",
-    "prepublishOnly": "vite build",
+    "prepublishOnly": "node scripts/check-docs.mjs && vite build",
     "chromatic": "chromatic"
   },
   "peerDependencies": {
