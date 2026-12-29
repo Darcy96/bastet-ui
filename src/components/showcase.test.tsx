@@ -54,6 +54,38 @@ describe('controls', () => {
   });
 });
 
+describe('ColorInput', () => {
+  const setup = () => {
+    const onChange = vi.fn();
+    render(<ColorInput label="Brand" defaultValue="#000000" swatches={['#ff0000']} onChange={(e) => onChange(e.target.value)} />);
+    return { onChange, hex: screen.getByLabelText('Brand (hex)') as HTMLInputElement };
+  };
+
+  it('applies a typed hex code, including the short form on blur', () => {
+    const { onChange, hex } = setup();
+    fireEvent.change(hex, { target: { value: '#1677ff' } });
+    expect(onChange).toHaveBeenLastCalledWith('#1677ff');
+    fireEvent.change(hex, { target: { value: '0f0' } });
+    fireEvent.blur(hex);
+    expect(onChange).toHaveBeenLastCalledWith('#00ff00');
+  });
+
+  it('ignores invalid text and restores the current color', () => {
+    const { onChange, hex } = setup();
+    fireEvent.change(hex, { target: { value: 'nope' } });
+    fireEvent.blur(hex);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(hex.value).toBe('#000000');
+  });
+
+  it('picks a suggested color', () => {
+    const { onChange, hex } = setup();
+    fireEvent.click(screen.getByRole('button', { name: '#ff0000' }));
+    expect(onChange).toHaveBeenCalledWith('#ff0000');
+    expect(hex.value).toBe('#FF0000');
+  });
+});
+
 describe('ExpandingPanels', () => {
   it('shows only the open content and reports the chosen panel', () => {
     const onValueChange = vi.fn();

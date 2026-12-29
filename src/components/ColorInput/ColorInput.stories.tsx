@@ -10,5 +10,9 @@ const meta: Meta<typeof ColorInput> = {
 export default meta;
 
 export const Default: StoryObj<typeof ColorInput> = {
-  args: { label: 'Primary color', defaultValue: '#c25e3e' },
+  args: {
+    label: 'Primary color',
+    defaultValue: '#c25e3e',
+    swatches: ['#c25e3e', '#1677ff', '#ff69b4', '#fa541c', '#3b6b35'],
+  },
 };

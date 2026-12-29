@@ -373,7 +373,7 @@ import { ThemeSwitcher, LanguageSwitcher } from '@darcysm/bastet-ui';
 - `Stack`: `direction` (`column` | `row`), `gap` in pixels.
 - `StatList`: `items` of `{ value, label }`.
 - `CodeBlock`: `code`, `copyable`, `copyLabel`, `onCopy`, `onCopyError`.
-- `ColorInput`, `Slider`, `Switch`: native input props plus a required `label`.
+- `ColorInput`, `Slider`, `Switch`: native input props plus a required `label`. `ColorInput` shows an editable hex code and takes optional `swatches`.
 - `ExpandingPanels`: `items` of `{ id, label, art?, content?, background?, labelStyle? }`, `value`, `onValueChange`.
 - `contrastRatio(a, b)` and `readableOn(background)`: WCAG helpers for 6-digit hex colors.
 
