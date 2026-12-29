@@ -1,0 +1,44 @@
+.tabs {
+  font-family: var(--bst-font-family);
+  color: var(--bst-text);
+}
+
+.list {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--bst-border);
+}
+
+.trigger {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--bst-text-secondary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.trigger:hover { color: var(--bst-text); }
+
+.trigger[data-state='active'] {
+  color: var(--bst-text);
+  border-bottom-color: var(--bst-primary);
+}
+
+.trigger:focus-visible { outline-offset: -2px; }
+
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.panel { padding-top: 20px; }
+
+/* Only matters with keepMounted, where hidden panels stay in the page */
+.panel[data-state='inactive'] { display: none; }

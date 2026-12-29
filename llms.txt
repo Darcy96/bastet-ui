@@ -343,6 +343,42 @@ export function Example() {
 - `ExpandingPanels`: `items` `{ id, label, art?, content?, background?, labelStyle? }[]`, `value`, `onValueChange`.
 - `List`: `variant` `shape` | `icon` | `none`; `ListItem`: `customIcon`.
 
+### Tabs and tables
+
+```tsx
+import { Button, Table, Tabs, type TableColumn } from '@darcysm/bastet-ui';
+
+interface Member {
+  id: number;
+  name: string;
+  role: string;
+}
+
+const columns: TableColumn<Member>[] = [
+  { key: 'name', header: 'Name' },
+  { key: 'role', header: 'Role' },
+  { key: 'actions', header: 'Actions', align: 'right', render: (member) => <Button size="sm">Remove {member.name}</Button> },
+];
+
+export const Team = ({ members }: { members: Member[] }) => (
+  <Tabs
+    label="Settings"
+    keepMounted
+    items={[
+      {
+        value: 'team',
+        label: 'Team',
+        content: <Table caption="Members" columns={columns} rows={members} rowKey={(m) => m.id} emptyMessage="No members" />,
+      },
+      { value: 'billing', label: 'Billing', content: <p>Billing</p> },
+    ]}
+  />
+);
+```
+
+- `Tabs`: `items` `{ value, label, content, disabled? }[]`, `value`, `defaultValue` (first tab), `onValueChange`, `label`, `keepMounted` (keeps form state in hidden panels). There are no `Tabs.List` or `Tabs.Trigger` subcomponents.
+- `Table`: `columns` `{ key, header, render?, align? }[]`, `rows`, `rowKey`, `caption` (required), `hideCaption`, `emptyMessage`. No built-in sorting, pagination or row selection.
+
 ### Page shell
 
 ```tsx
@@ -381,4 +417,4 @@ export const Example = () => (
 
 ## What the library does not include
 
-Table, tabs, accordion, checkbox, radio group, date picker, spinner, pagination, avatar and icon set. Build those yourself with the CSS variables above, and do not import them from this package.
+Accordion, checkbox, radio group, date picker, spinner, pagination, table sorting, avatar and icon set. Build those yourself with the CSS variables above, and do not import them from this package.

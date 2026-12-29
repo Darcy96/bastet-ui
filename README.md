@@ -67,6 +67,8 @@ Bastet UI provides multiple built-in themes that can be dynamically switched thr
 - `CodeBlock`: `code`, `copyable`, `copyLabel`, `onCopy`, `onCopyError`.
 - `ColorInput`, `Slider`, `Switch`: native input props plus a required `label`. `ColorInput` has `variant` `detailed` (default: editable hex code and optional `swatches`) or `simple` (label and color dot).
 - `ExpandingPanels`: `items` of `{ id, label, art?, content?, background?, labelStyle? }`, `value`, `onValueChange`.
+- `Tabs`: `items` of `{ value, label, content }`, `keepMounted`.
+- `Table`: `columns`, `rows`, `rowKey`, `caption`.
 - `contrastRatio(a, b)` and `readableOn(background)`: WCAG helpers for 6-digit hex colors.
 
 ## Custom Themes

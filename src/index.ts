@@ -101,3 +101,7 @@ export { Switch } from './components/Switch';
 export type { SwitchProps } from './components/Switch';
 export { ExpandingPanels } from './components/ExpandingPanels';
 export type { ExpandingPanelsProps, ExpandingPanel } from './components/ExpandingPanels';
+export { Tabs } from './components/Tabs';
+export type { TabsProps, TabItem } from './components/Tabs';
+export { Table } from './components/Table';
+export type { TableProps, TableColumn } from './components/Table';

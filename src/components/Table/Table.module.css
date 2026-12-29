@@ -1,0 +1,48 @@
+.wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--bst-border);
+  border-radius: var(--bst-radius);
+  background: var(--bst-bg-container);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--bst-font-family);
+  color: var(--bst-text);
+}
+
+.caption {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-top: 1px solid color-mix(in srgb, var(--bst-border) 60%, transparent);
+}
+
+.table th {
+  font-size: 0.875rem;
+  color: var(--bst-text-secondary);
+  white-space: nowrap;
+}
+
+.table tbody tr:hover { background: rgba(var(--bst-primary-rgb), 0.07); }
+
+.table td.empty {
+  text-align: center;
+  color: var(--bst-text-secondary);
+}
